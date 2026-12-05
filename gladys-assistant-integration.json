@@ -3,177 +3,518 @@
   "type": "device",
   "name": "Owlet",
   "description": {
-    "en": "Owlet baby monitors (Smart Sock): heart rate, oxygen, movement, battery",
-    "fr": "Intégration Owlet pour Gladys Assistant.",
-    "de": "Owlet-Integration für Gladys Assistant.",
-    "es": "Integración de Owlet para Gladys Assistant."
+    "en": "Owlet Smart Sock: heart rate, oxygen, movement and battery in Gladys",
+    "fr": "Chaussette Owlet : rythme cardiaque, oxygène, mouvement et batterie",
+    "de": "Owlet Smart Sock: Herzfrequenz, Sauerstoff, Bewegung und Batterie",
+    "es": "Calcetín Owlet: frecuencia cardíaca, oxígeno, movimiento y batería"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-owlet:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-owlet/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Owlet account",
+        "fr": "Compte Owlet",
+        "de": "Owlet-Konto",
+        "es": "Cuenta Owlet"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the email and password of your Owlet Care app. The Owlet monitors have no local interface: data goes through the Owlet cloud.",
+        "fr": "Connectez-vous avec l'email et le mot de passe de votre application Owlet Care. Les moniteurs Owlet n'ont pas d'interface locale : les données passent par le cloud Owlet.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihrer Owlet-Care-App an. Die Owlet-Monitore haben keine lokale Schnittstelle: Die Daten laufen über die Owlet-Cloud.",
+        "es": "Inicie sesión con el correo y la contraseña de su app Owlet Care. Los monitores Owlet no tienen interfaz local: los datos pasan por la nube de Owlet."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://owletcare.com",
+          "label": {
+            "en": "Owlet website",
+            "fr": "Site d'Owlet",
+            "de": "Owlet-Website",
+            "es": "Sitio de Owlet"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "region",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Region",
+        "fr": "Région",
+        "de": "Region",
+        "es": "Región"
+      },
+      "description": {
+        "en": "Europe if your Owlet account was created in the European app, otherwise World.",
+        "fr": "Europe si votre compte Owlet a été créé dans l'application européenne, sinon Monde.",
+        "de": "Europa, wenn Ihr Owlet-Konto in der europäischen App erstellt wurde, sonst Welt.",
+        "es": "Europa si su cuenta Owlet se creó en la app europea; si no, Mundo."
+      },
+      "required": true,
+      "default": "world",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "world",
+          "label": {
+            "en": "World",
+            "fr": "Monde",
+            "de": "Welt",
+            "es": "Mundo"
+          }
+        },
+        {
+          "value": "europe",
+          "label": {
+            "en": "Europe",
+            "fr": "Europe",
+            "de": "Europa",
+            "es": "Europa"
+          }
+        }
       ]
+    },
+    {
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "Email",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "placeholder": {
+        "en": "e.g. parent@example.com",
+        "fr": "ex. parent@exemple.fr",
+        "de": "z. B. eltern@beispiel.de",
+        "es": "p. ej. padre@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Owlet cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Owlet, en secondes (une minute minimum).",
+        "de": "Wie oft die Owlet-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube de Owlet, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Owlet account",
+        "fr": "Tester le compte Owlet",
+        "de": "Owlet-Konto testen",
+        "es": "Probar la cuenta Owlet"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alert_raised",
+      "label": {
+        "en": "Owlet alert",
+        "fr": "Alerte Owlet",
+        "de": "Owlet-Alarm",
+        "es": "Alerta de Owlet"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "An Owlet alert just switched on (heart rate, oxygen, battery, sock off...).",
+        "fr": "Une alerte Owlet vient de se déclencher (cœur, oxygène, batterie, chaussette...).",
+        "de": "Ein Owlet-Alarm wurde gerade ausgelöst (Herz, Sauerstoff, Batterie, Socke...).",
+        "es": "Se acaba de activar una alerta de Owlet (corazón, oxígeno, batería, calcetín...)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Sock",
+            "fr": "Chaussette",
+            "de": "Socke",
+            "es": "Calcetín"
+          }
         },
         {
-          "key": "target",
+          "key": "alert",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Alert",
+            "fr": "Alerte",
+            "de": "Alarm",
+            "es": "Alerta"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "high_heart_rate",
+              "label": {
+                "en": "High heart rate",
+                "fr": "Rythme cardiaque élevé",
+                "de": "Hohe Herzfrequenz",
+                "es": "Frecuencia cardíaca alta"
+              }
+            },
+            {
+              "value": "low_heart_rate",
+              "label": {
+                "en": "Low heart rate",
+                "fr": "Rythme cardiaque bas",
+                "de": "Niedrige Herzfrequenz",
+                "es": "Frecuencia cardíaca baja"
+              }
+            },
+            {
+              "value": "high_oxygen",
+              "label": {
+                "en": "High oxygen",
+                "fr": "Oxygène élevé",
+                "de": "Hoher Sauerstoff",
+                "es": "Oxígeno alto"
+              }
+            },
+            {
+              "value": "low_oxygen",
+              "label": {
+                "en": "Low oxygen",
+                "fr": "Oxygène bas",
+                "de": "Niedriger Sauerstoff",
+                "es": "Oxígeno bajo"
+              }
+            },
+            {
+              "value": "critical_oxygen",
+              "label": {
+                "en": "Critical oxygen",
+                "fr": "Oxygène critique",
+                "de": "Kritischer Sauerstoff",
+                "es": "Oxígeno crítico"
+              }
+            },
+            {
+              "value": "low_battery",
+              "label": {
+                "en": "Low battery",
+                "fr": "Batterie faible",
+                "de": "Batterie schwach",
+                "es": "Batería baja"
+              }
+            },
+            {
+              "value": "critical_battery",
+              "label": {
+                "en": "Critical battery",
+                "fr": "Batterie critique",
+                "de": "Batterie kritisch",
+                "es": "Batería crítica"
+              }
+            },
+            {
+              "value": "sock_disconnected",
+              "label": {
+                "en": "Sock disconnected",
+                "fr": "Chaussette déconnectée",
+                "de": "Socke getrennt",
+                "es": "Calcetín desconectado"
+              }
+            },
+            {
+              "value": "lost_power",
+              "label": {
+                "en": "Base station power lost",
+                "fr": "Base sans alimentation",
+                "de": "Basisstation ohne Strom",
+                "es": "Base sin alimentación"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "alert",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Alert",
+            "fr": "Alerte",
+            "de": "Alarm",
+            "es": "Alerta"
+          }
+        },
+        {
+          "key": "heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Heart rate",
+            "fr": "Rythme cardiaque",
+            "de": "Herzfrequenz",
+            "es": "Frecuencia cardíaca"
+          }
+        },
+        {
+          "key": "oxygen",
+          "type": "number",
+          "label": {
+            "en": "Oxygen (%)",
+            "fr": "Oxygène (%)",
+            "de": "Sauerstoff (%)",
+            "es": "Oxígeno (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sock_connection_changed",
+      "label": {
+        "en": "Sock put on or taken off",
+        "fr": "Chaussette mise ou retirée",
+        "de": "Socke an- oder ausgezogen",
+        "es": "Calcetín puesto o quitado"
+      },
+      "description": {
+        "en": "The sock was put on the baby's foot or taken off.",
+        "fr": "La chaussette a été mise au pied du bébé ou retirée.",
+        "de": "Die Socke wurde dem Baby angezogen oder ausgezogen.",
+        "es": "El calcetín se puso en el pie del bebé o se quitó."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sock",
+            "fr": "Chaussette",
+            "de": "Socke",
+            "es": "Calcetín"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "connected",
+          "type": "boolean",
+          "label": {
+            "en": "Sock on the foot",
+            "fr": "Chaussette portée",
+            "de": "Socke getragen",
+            "es": "Calcetín puesto"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_sock",
+      "label": {
+        "en": "Read the sock now",
+        "fr": "Lire la chaussette maintenant",
+        "de": "Socke jetzt auslesen",
+        "es": "Leer el calcetín ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the latest values from the Owlet cloud.",
+        "fr": "Lit les dernières valeurs depuis le cloud Owlet.",
+        "de": "Liest die neuesten Werte aus der Owlet-Cloud.",
+        "es": "Lee los últimos valores de la nube de Owlet."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Sock",
+            "fr": "Chaussette",
+            "de": "Socke",
+            "es": "Calcetín"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "heart_rate",
+          "type": "number",
+          "label": {
+            "en": "Heart rate",
+            "fr": "Rythme cardiaque",
+            "de": "Herzfrequenz",
+            "es": "Frecuencia cardíaca"
+          }
+        },
+        {
+          "key": "oxygen",
+          "type": "number",
+          "label": {
+            "en": "Oxygen (%)",
+            "fr": "Oxygène (%)",
+            "de": "Sauerstoff (%)",
+            "es": "Oxígeno (%)"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Batterie (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "sock_connected",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Sock on the foot",
+            "fr": "Chaussette portée",
+            "de": "Socke getragen",
+            "es": "Calcetín puesto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_base_station",
+      "label": {
+        "en": "Turn the base station on or off",
+        "fr": "Allumer ou éteindre la base",
+        "de": "Basisstation ein- oder ausschalten",
+        "es": "Encender o apagar la base"
+      },
+      "description": {
+        "en": "Switch the Owlet base station on or off.",
+        "fr": "Allume ou éteint la base Owlet.",
+        "de": "Schaltet die Owlet-Basisstation ein oder aus.",
+        "es": "Enciende o apaga la base de Owlet."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sock",
+            "fr": "Chaussette",
+            "de": "Socke",
+            "es": "Calcetín"
+          },
+          "required": true
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "An",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "base_station_on",
+          "type": "boolean",
+          "label": {
+            "en": "Base station on",
+            "fr": "Base allumée",
+            "de": "Basisstation an",
+            "es": "Base encendida"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "sock_status",
+      "label": {
+        "en": "Owlet sock",
+        "fr": "Chaussette Owlet",
+        "de": "Owlet-Socke",
+        "es": "Calcetín Owlet"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live heart rate, oxygen and battery, with the sock and base state.",
+        "fr": "Rythme cardiaque, oxygène et batterie en direct, état de la chaussette et de la base.",
+        "de": "Herzfrequenz, Sauerstoff und Batterie live, Status von Socke und Basis.",
+        "es": "Frecuencia cardíaca, oxígeno y batería en vivo, estado del calcetín y la base."
+      },
+      "icon": "heart",
+      "action_timeout_seconds": 60,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sock",
+            "fr": "Chaussette",
+            "de": "Socke",
+            "es": "Calcetín"
+          },
+          "required": true
+        }
+      ]
     }
   ]
 }
