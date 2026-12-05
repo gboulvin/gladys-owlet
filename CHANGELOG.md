@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 
 - Owlet Smart Sock devices read from the Owlet cloud: heart rate, oxygen, movement, battery, charging, sock connected, and a base station switch.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the weather example and their manifest entries, tests and documentation from the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-owlet/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-owlet/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-owlet/releases/tag/v1.1.0
