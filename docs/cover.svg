@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f3a5f"/>
+      <stop offset="1" stop-color="#3f7fa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="650" cy="110" r="150" fill="#ffffff" opacity="0.06"/>
+  <circle cx="120" cy="470" r="170" fill="#ffffff" opacity="0.06"/>
+  <!-- Sock -->
+  <path d="M250 90 h110 v150 l70 60 q40 40 -10 80 q-40 30 -80 0 l-90 -80 z" fill="#ffffff"/>
+  <rect x="250" y="90" width="110" height="34" fill="#f4b942"/>
+  <!-- Heart and pulse -->
+  <path d="M305 232 C270 205 280 180 297 180 C303 180 305 186 305 186 C305 186 307 180 313 180 C330 180 340 205 305 232 Z" fill="#e5554f"/>
+  <polyline points="130,390 250,390 285,340 320,430 355,370 385,390 520,390" fill="none" stroke="#7ee0b0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Name -->
+  <text x="460" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="90" font-weight="bold" fill="#ffffff">Owlet</text>
+  <text x="464" y="240" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#dbe9f3">Smart Sock</text>
+  <text x="400" y="500" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#dbe9f3" text-anchor="middle">Heart rate · Oxygen · Movement · Battery</text>
+</svg>

@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Owlet integration, created from the Gladys JavaScript template.
+- Owlet Smart Sock devices read from the Owlet cloud: heart rate, oxygen, movement, battery, charging, sock connected, and a base station switch.
+- Scene triggers `alert_raised` and `sock_connection_changed`, scene actions `refresh_sock` and `set_base_station`, and the `sock_status` dashboard widget.
+- Configuration with region, email, password and refresh interval, and a "Test the Owlet account" button.
+- Manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, the weather example and their manifest entries, tests and documentation from the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-owlet/commits/main
