@@ -29,7 +29,7 @@ const allFields = [
   ...(manifest.widgets ?? []).flatMap((widget) => widget.settings ?? []),
 ];
 
-// Manifest actions registered in index.js with gladys.onAction.
+// Manifest actions registered in src/app.js with gladys.onAction.
 const HANDLED_ACTIONS = ['test_connection'];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
